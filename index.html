@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luyện tập tính định thức</title>
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <!-- Thư viện để render LaTeX -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="logo.png" alt="Logo" class="logo">
+            <h1>Lý Thuyết & Bài Tập Về Định Thức</h1>
+        </header>
+
+        <!-- PHẦN LÝ THUYẾT -->
+        <section class="theory-section">
+            <h2>15 Tính chất quan trọng của Định thức</h2>
+            <ol>
+                <li>Nếu đổi chỗ hai dòng (hoặc hai cột) cho nhau, định thức sẽ đổi dấu.</li>
+                <li>Nếu một ma trận có một dòng (hoặc cột) toàn số 0, định thức của nó bằng 0.</li>
+                <li>Nếu một ma trận có hai dòng (hoặc hai cột) giống hệt nhau, định thức của nó bằng 0.</li>
+                <li>Nếu nhân các phần tử của một dòng (hoặc cột) với một số k, định thức sẽ được nhân với k.</li>
+                <li>Từ tính chất 4 suy ra: $\det(kA) = k^n \cdot \det(A)$ với A là ma trận vuông cấp n.</li>
+                <li>Định thức không thay đổi khi cộng vào một dòng (cột) một tổ hợp tuyến tính của các dòng (cột) khác.</li>
+                <li>Định thức của ma trận tích bằng tích các định thức: $\det(AB) = \det(A) \cdot \det(B)$.</li>
+                <li>Định thức của ma trận chuyển vị bằng định thức của ma trận ban đầu: $\det(A^T) = \det(A)$.</li>
+                <li>Định thức của ma trận tam giác (trên hoặc dưới) bằng tích các phần tử trên đường chéo chính.</li>
+                <li>Một ma trận A khả nghịch (có ma trận nghịch đảo) khi và chỉ khi $\det(A) \neq 0$.</li>
+                <li>Nếu A khả nghịch, thì $\det(A^{-1}) = \frac{1}{\det(A)}$.</li>
+                <li>Nếu một dòng (cột) là tổ hợp tuyến tính của các dòng (cột) khác, định thức bằng 0.</li>
+                <li>$\det(A^k) = (\det(A))^k$ với k là số nguyên dương.</li>
+                <li>Nếu A và B là hai ma trận đồng dạng thì $\det(A) = \det(B)$.</li>
+                <li>Định thức của ma trận đơn vị (I) luôn bằng 1: $\det(I)=1$.</li>
+            </ol>
+        </section>
+
+        <!-- THÊM DẤU NGĂN CÁCH -->
+        <hr class="section-divider">
+
+        <!-- PHẦN BÀI TẬP LUYỆN TẬP -->
+        <section class="quiz-section">
+            <h2>Bài tập luyện tập (<span id="question-counter">0/100</span>)</h2>
+            <div id="quiz-container">
+                <div id="question-container">
+                    <p id="question-text">Câu hỏi sẽ được tải ở đây...</p>
+                    <div id="question-latex" class="latex-display"></div>
+                </div>
+
+                <button id="ai-btn" title="Sao chép đề bài dạng LaTeX và mở Google AI Studio để được giải thích chi tiết">
+                    Học với AI ✨
+                </button>
+                
+                <div id="choices-container">
+                    <!-- Các nút đáp án sẽ được JS tạo ra ở đây -->
+                </div>
+                
+                <div class="button-group">
+                    <button id="hint-btn">Gợi ý</button>
+                    <button id="submit-btn">Nộp bài</button>
+                </div>
+                
+                <div id="feedback-section">
+                    <p id="hint-text"></p>
+                    <p id="feedback-text"></p>
+                </div>
+                
+                <div id="solution-section" class="hidden">
+                    <h3>Lời giải chi tiết</h3>
+                    <p id="solution-text"></p>
+                    <button id="next-btn">Câu tiếp theo</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
